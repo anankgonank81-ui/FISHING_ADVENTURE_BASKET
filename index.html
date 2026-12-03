@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087e9b">
+<title>Fishing Adventure — Petualangan Pemancing Basket</title>
+<style>
+:root{--navy:#10354b;--blue:#087e9b;--aqua:#70d6d2;--gold:#ffd166;--paper:#f4fbfa;--ink:#173746}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(145deg,#d8f5f0,#eaf5ff);color:var(--ink)}
+button,input{font:inherit}button{border:0;border-radius:13px;padding:11px 16px;background:var(--blue);color:white;font-weight:750;cursor:pointer;box-shadow:0 4px 0 #075b70;transition:.12s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:active{transform:translateY(2px);box-shadow:0 2px 0 #075b70}button.secondary{background:#e6f3f5;color:var(--navy);box-shadow:0 4px 0 #b9d8dc}button.gold{background:#f4ad25;color:#382b0c;box-shadow:0 4px 0 #bd8012}
+header{padding:15px clamp(14px,4vw,42px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffffc9;border-bottom:1px solid #cce8e5}
+.brand{font-weight:950;letter-spacing:.04em;color:var(--navy)}.brand span{color:#0797a8}
+main{max-width:1150px;margin:auto;padding:22px 16px 50px}.hero{background:linear-gradient(120deg,#075d78,#0a9eaa);color:white;border-radius:25px;padding:clamp(22px,5vw,44px);display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;box-shadow:0 14px 35px #155a6630}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.02;margin:8px 0}.hero p{max-width:650px;color:#e0ffff}.hero-art{font-size:clamp(6rem,15vw,10rem);text-align:center;filter:drop-shadow(0 12px 8px #003b4c55)}
+.eyebrow{font-size:.78rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#a8f3ed}.panel{background:white;border:1px solid #d8ece9;border-radius:20px;padding:20px;box-shadow:0 8px 25px #154c5510}.section{margin-top:20px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#edf8f7;padding:12px;border-radius:14px}.stat small{display:block;color:#57747b;font-weight:700}.stat strong{font-size:1.3rem;color:var(--navy)}
+label{font-weight:750;display:block;margin:12px 0 6px}input{width:100%;border:1px solid #b9d8d8;border-radius:12px;padding:12px;color:var(--ink)}
+#gameScreen{display:none}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#74d3d0;border:3px solid white;box-shadow:0 8px 22px #124a5530;touch-action:none}
+.side{display:flex;flex-direction:column;gap:12px}.meter{height:12px;border-radius:20px;background:#e3eeee;overflow:hidden}.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#21b5a5,#ffd166);transition:width .2s}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.controls button{padding:12px 6px}.controls .wide{grid-column:span 3}.hint{font-size:.9rem;color:#547079;line-height:1.45}.feedback{min-height:45px;background:#eef8f7;border-radius:12px;padding:10px;font-weight:700}
+.modal{position:fixed;inset:0;background:#082d3bd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.modalbox{width:min(560px,100%);max-height:90vh;overflow:auto;background:white;border-radius:22px;padding:24px;box-shadow:0 20px 60px #001a25aa}.modalbox h2{margin-top:0;color:var(--navy)}.answers{display:grid;gap:9px;margin:16px 0}.answers button{text-align:left;background:#eaf5f5;color:var(--navy);box-shadow:0 3px 0 #c5dfdf}.answers button.correct{background:#d8f7e5}.answers button.wrong{background:#ffe0dc}.tag{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff0c5;color:#72500c;font-weight:800;font-size:.8rem}
+footer{text-align:center;color:#658087;font-size:.85rem;padding:20px}.hidden{display:none!important}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{display:none}.game-layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">🎣 FISHING <span>ADVENTURE</span></div><div>🏀 Belajar Bola Basket • Kelas X</div></header>
+<main>
+<section id="homeScreen">
+ <div class="hero"><div><div class="eyebrow">Game pembelajaran PJOK · Fase E</div><h1>Petualangan<br>Pemancing Basket</h1><p>Tangkap ikan, hadapi cuaca, dan kumpulkan pengetahuan tentang teknik dasar bola basket. Atur kailmu dengan cermat—ikan bisa melawan!</p><button class="gold" onclick="startGame()">MULAI MEMANCING →</button></div><div class="hero-art">🎣🐟</div></div>
+ <div class="grid section">
+  <article class="panel"><h3>🕹️ Cara bermain</h3><p>Gerakkan perahu, lempar kail, tunggu ikan mendekat, lalu tarik dengan menjaga tegangan tali.</p></article>
+  <article class="panel"><h3>🏀 Misi belajar</h3><p>Setiap tangkapan membuka tantangan tentang dribbling, passing, shooting, pivot, rebound, dan aturan basket.</p></article>
+  <article class="panel"><h3>🌦️ Cuaca dinamis</h3><p>Hujan, angin, dan badai mengubah kondisi memancing. Pelangi membawa bonus!</p></article>
+ </div>
+ <div class="panel section"><label for="playerName">Nama pemancing</label><input id="playerName" maxlength="24" placeholder="Masukkan nama kamu" value="Pemancing Basket"><p class="hint">Target pembelajaran: menjelaskan teknik dasar permainan bola basket. Permainan dapat dimainkan sendiri atau bergantian di kelas.</p><button onclick="showMaterials()" class="secondary">📘 Baca ringkasan materi</button></div>
+</section>
+
+<section id="gameScreen">
+ <div class="gamebar"><div><strong id="welcome">Pemancing</strong> <span class="tag" id="weather">☀️ Cerah</span></div><div><button class="secondary" onclick="pauseGame()">Ⅱ Jeda</button> <button class="secondary" onclick="goHome()">⌂ Menu</button></div></div>
+ <div class="statgrid section">
+  <div class="stat"><small>SKOR</small><strong id="score">0</strong></div><div class="stat"><small>IKAN</small><strong id="fishCount">0</strong></div><div class="stat"><small>LEVEL</small><strong id="level">1 / 5</strong></div><div class="stat"><small>WAKTU</small><strong id="timer">60:00</strong></div>
+ </div>
+ <div class="game-layout section">
+  <div><canvas id="lake" width="960" height="540" aria-label="Area permainan memancing"></canvas>
+   <div class="panel section"><div class="gamebar"><strong>🎯 Target level</strong><span id="targetText">Tangkap 2 ikan dan jawab tantangan</span></div><div class="meter"><i id="progress"></i></div><p class="hint">Keyboard: ← / → menggerakkan perahu · SPACE melempar kail · ↑ / ↓ mengatur kedalaman · tahan TARIK untuk menarik ikan.</p></div>
+  </div>
+  <aside class="side">
+   <div class="panel"><h3>🎮 Kontrol</h3><div class="controls"><span></span><button onpointerdown="moveBoat(-1)" onpointerup="stopBoat()" onpointerleave="stopBoat()">◀</button><span></span><button class="wide gold" onclick="castLine()">🎣 LEMPAR KAIL</button><button onpointerdown="setDepth(-1)" onpointerup="stopDepth()" onpointerleave="stopDepth()">⬆ Kail</button><button onpointerdown="setDepth(1)" onpointerup="stopDepth()" onpointerleave="stopDepth()">⬇ Kail</button><button onpointerdown="reelStart()" onpointerup="reelStop()" onpointerleave="reelStop()">⬇ Tarik</button></div><p class="hint">Saat ikan menggigit, tekan dan tahan TARIK. Lepaskan sebentar jika indikator tegangan masuk zona merah.</p></div>
+   <div class="panel"><h3>🧵 Tegangan tali</h3><div class="meter"><i id="tension"></i></div><p class="hint" id="tensionText">Lempar kail untuk mulai.</p></div>
+   <div class="panel"><h3>📣 Pesan pemancing</h3><div class="feedback" id="feedback">Selamat memancing! Cari ikan di danau.</div></div>
+   <div class="panel"><h3>🏅 Progres</h3><p class="hint" id="progressInfo">Selesaikan target untuk membuka level berikutnya.</p><strong id="accuracy">Jawaban benar: 0%</strong></div>
+  </aside>
+ </div>
+</section>
+</main>
+<footer>FISHING ADVENTURE · Media pembelajaran PJOK kelas X · Dibuat untuk pembelajaran yang aktif dan menyenangkan.</footer>
+
+<div class="modal" id="modal"><div class="modalbox" id="modalContent"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$('lake'),ctx=canvas.getContext('2d');
+let running=false,paused=false,raf=0,last=0,elapsed=0,remaining=3600;
+let score=0,caught=0,correct=0,answered=0,level=1,levelCaught=0,fish=null,hook=null,boatX=480,depth=250,reel=false,depthDir=0,boatDir=0;
+let weather='Cerah',weatherTimer=0,fishList=[],particles=[],player='Pemancing Basket',biteTimer=0,challengeOpen=false;
+const questions=[
+ {topic:'Dribbling',q:'Apa tujuan utama dribbling dalam permainan bola basket?',a:['Membawa bola sambil bergerak','Menghentikan pertandingan','Mengganti pemain'],c:0,why:'Dribbling digunakan untuk membawa bola dengan memantulkannya ke lantai sambil bergerak.'},
+ {topic:'Dribbling',q:'Bagian tangan yang paling tepat digunakan untuk mengontrol bola saat dribbling adalah…',a:['Telapak tangan ditepuk keras','Jari-jari dan bantalan jari','Kepalan tangan'],c:1,why:'Kontrol bola dilakukan terutama dengan jari dan bantalan jari, bukan menampar bola dengan telapak.'},
+ {topic:'Passing',q:'Operan dari depan dada menuju dada teman disebut…',a:['Chest pass','Bounce pass','Overhead pass'],c:0,why:'Chest pass adalah operan dua tangan dari depan dada ke arah dada penerima.'},
+ {topic:'Passing',q:'Bounce pass dilakukan dengan cara…',a:['Memantulkan bola ke lantai menuju teman','Melempar bola dari atas kepala','Menembak bola ke ring'],c:0,why:'Bounce pass diarahkan ke lantai agar bola memantul menuju penerima.'},
+ {topic:'Passing',q:'Operan dua tangan dari atas kepala disebut…',a:['Chest pass','Overhead pass','Behind pass'],c:1,why:'Overhead pass dilakukan dari posisi bola di atas kepala.'},
+ {topic:'Shooting',q:'Gerakan memasukkan bola ke keranjang disebut…',a:['Passing','Pivot','Shooting'],c:2,why:'Shooting adalah usaha menembakkan bola ke ring untuk memperoleh angka.'},
+ {topic:'Shooting',q:'Lay-up umumnya dilakukan dengan…',a:['Langkah mendekati ring lalu melompat untuk menembak','Duduk sambil melempar','Memantulkan bola di tempat saja'],c:0,why:'Lay-up merupakan tembakan dekat ring setelah rangkaian langkah dan tolakan.'},
+ {topic:'Pivot',q:'Apa yang dimaksud dengan pivot?',a:['Berputar dengan satu kaki sebagai poros','Melompat menangkap bola','Menggiring bola dengan dua tangan'],c:0,why:'Pivot adalah gerakan berputar dengan satu kaki tetap menjadi poros.'},
+ {topic:'Rebound',q:'Mengambil bola pantul setelah tembakan gagal disebut…',a:['Rebound','Dribbling','Screen'],c:0,why:'Rebound adalah usaha menguasai bola pantul dari tembakan yang tidak masuk.'},
+ {topic:'Aturan',q:'Berapa jumlah pemain tiap tim yang berada di lapangan dalam permainan 5 lawan 5?',a:['4 pemain','5 pemain','6 pemain'],c:1,why:'Dalam format bola basket 5 lawan 5, setiap tim memainkan lima pemain di lapangan.'},
+ {topic:'Aturan',q:'Pelanggaran karena berjalan atau melangkah tidak sah sambil memegang bola disebut…',a:['Traveling','Rebound','Assist'],c:0,why:'Traveling adalah pelanggaran terkait gerakan kaki yang tidak sesuai aturan saat menguasai bola.'},
+ {topic:'Aturan',q:'Berapa nilai tembakan yang masuk dari luar garis tiga angka?',a:['1 poin','2 poin','3 poin'],c:2,why:'Tembakan yang dilepaskan dari luar garis tiga angka bernilai tiga poin.'}
+];
+const levelNames=['Danau Pemula','Sungai Passing','Danau Shooting','Lautan Strategi','Turnamen Pemancing Basket'];
+const topics=[['Dribbling'],['Passing'],['Shooting'],['Pivot','Rebound','Aturan'],['Dribbling','Passing','Shooting','Pivot','Rebound','Aturan']];
+function showModal(html){$('modalContent').innerHTML=html;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function showMaterials(){showModal(`<h2>📘 Ringkasan teknik dasar bola basket</h2><p><b>Dribbling:</b> memantulkan bola ke lantai dengan jari dan bantalan jari untuk bergerak sambil menguasai bola.</p><p><b>Passing:</b> mengoper bola kepada teman. Contohnya chest pass (dari dada), bounce pass (dipantulkan), dan overhead pass (dari atas kepala).</p><p><b>Shooting:</b> usaha memasukkan bola ke ring, misalnya set shot, jump shot, dan lay-up.</p><p><b>Pivot:</b> berputar dengan satu kaki sebagai poros untuk melindungi bola atau mencari operan.</p><p><b>Rebound:</b> mengambil bola pantul dari tembakan yang gagal, baik untuk menyerang maupun bertahan.</p><p><b>Aturan ringkas:</b> format 5 lawan 5 memakai lima pemain tiap tim di lapangan. Nilai tembakan umumnya 1 poin (free throw), 2 poin (area dua angka), dan 3 poin (dari luar garis tiga angka). Traveling dan double dribble termasuk pelanggaran.</p><button onclick="closeModal()">Kembali</button>`)}
+function startGame(){player=$('playerName').value.trim()||'Pemancing Basket';$('welcome').textContent='👋 '+player;$('homeScreen').style.display='none';$('gameScreen').style.display='block';resetGame();running=true;paused=false;last=performance.now();raf=requestAnimationFrame(loop)}
+function resetGame(){score=0;caught=0;correct=0;answered=0;level=1;levelCaught=0;remaining=3600;elapsed=0;boatX=480;depth=250;fish=null;hook=null;weather='Cerah';weatherTimer=0;fishList=[];for(let i=0;i<7;i++)fishList.push(makeFish());updateUI();message('Lempar kail untuk mulai. Dekati ikan dan perhatikan tegangan tali!')}
+function goHome(){running=false;cancelAnimationFrame(raf);$('gameScreen').style.display='none';$('homeScreen').style.display='block';closeModal()}
+function pauseGame(){if(!running)return;paused=!paused;if(paused){showModal('<h2>⏸️ Permainan dijeda</h2><p>Tarik napas sebentar, Pemancing!</p><button onclick="resumeGame()">LANJUTKAN</button> <button class="secondary" onclick="goHome()">KELUAR</button>')}else closeModal()}
+function resumeGame(){paused=false;closeModal();last=performance.now();raf=requestAnimationFrame(loop)}
+function makeFish(){return{x:80+Math.random()*800,y:245+Math.random()*245,speed:(.35+Math.random()*.8)*(Math.random()<.5?-1:1),size:12+Math.random()*12,color:['#ffb347','#ff6b6b','#a78bfa','#55c6a9'][Math.floor(Math.random()*4)]}}
+function message(t){$('feedback').textContent=t}
+function castLine(){if(!running||paused||challengeOpen)return;if(hook){message('Kail masih di air. Tarik atau tunggu sampai selesai.');return}hook={x:boatX,y:depth,state:'fall',progress:0};biteTimer=0;message('Kail meluncur! Arahkan kedalaman untuk mencari ikan.')}
+function moveBoat(d){boatDir=d}function stopBoat(){boatDir=0}
+function setDepth(d){depthDir=d}function stopDepth(){depthDir=0}
+function reelStart(){reel=true}function reelStop(){reel=false}
+function update(dt){
+ elapsed+=dt;remaining=Math.max(0,remaining-dt);if(remaining<=0){finishGame();return}
+ boatX=Math.max(90,Math.min(870,boatX+boatDir*240*dt));
+ if(depthDir)depth=Math.max(205,Math.min(505,depth+depthDir*170*dt));
+ fishList.forEach(f=>{f.x+=f.speed*60*dt;if(f.x<30||f.x>930)f.speed*=-1});
+ weatherTimer+=dt;if(weatherTimer>18){weatherTimer=0;weather=['Cerah','Hujan','Angin Kencang','Badai','Pelangi'][Math.floor(Math.random()*5)];$('weather').textContent=({Cerah:'☀️',Hujan:'🌧️','Angin Kencang':'💨',Badai:'⛈️',Pelangi:'🌈'})[weather]+' '+weather;message('Cuaca berubah: '+weather+'! Sesuaikan strategi memancing.')}
+ if(hook){
+  if(hook.state==='fall'){hook.y+=230*dt;if(hook.y>=depth){hook.state='wait';hook.y=depth}}
+  if(hook.state==='wait'){
+   let near=fishList.find(f=>Math.abs(f.x-hook.x)<55&&Math.abs(f.y-hook.y)<45);
+   if(near){biteTimer+=dt;if(biteTimer>1.1){fish=near;hook.state='bite';hook.tension=25;message('🐟 IKAN MEMAKAN UMPAN! Tahan tombol TARIK, tetapi jangan biarkan tali terlalu tegang.')}}else{hook.x+=(boatX-hook.x)*dt*.25}
+  }
+  if(hook.state==='bite'){
+   hook.tension+=(reel?42:-18)*dt+(weather==='Badai'?12*dt:0)+(weather==='Angin Kencang'?5*dt:0);
+   hook.tension=Math.max(5,Math.min(110,hook.tension));fish.x+=(Math.random()-.5)*80*dt;
+   if(hook.tension>=100){hook=null;fish=null;message('Oh tidak, ikan lepas! Coba atur tarikan dengan lebih sabar.')}
+   else if(reel&&hook.tension>42){hook.progress+=dt*(weather==='Badai'?.24:.42)}
+   if(hook&&hook.progress>=2.1){catchFish()}
+  }
+ }
+ updateUI();
+}
+function catchFish(){let f=fish;let size=f?f.size:15;let points=size>27?30:size>20?20:10;if(weather==='Pelangi')points+=20;score+=points;caught++;levelCaught++;fishList=fishList.filter(x=>x!==f);fishList.push(makeFish());hook=null;fish=null;message('🎉 Ikan tertangkap! +'+points+' poin. Selesaikan tantangan basket untuk bonus.');askQuestion()}
+function askQuestion(){
+ let pool=questions.filter(q=>topics[level-1].includes(q.topic));let q=pool[Math.floor(Math.random()*pool.length)];challengeOpen=true;
+ showModal(`<span class="tag">🏀 Tantangan ${q.topic}</span><h2>${q.q}</h2><div class="answers">${q.a.map((a,i)=>`<button onclick="answerQuestion(${i},${q.c},${JSON.stringify(q.why).replace(/"/g,'&quot;')})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div><p class="hint">Jawab dengan cermat untuk mendapatkan bonus 25 poin.</p>`)
+}
+function answerQuestion(choice,right,why){answered++;let ok=choice===right;if(ok){correct++;score+=25}else{score+=0}
+ $('modalContent').innerHTML=`<h2>${ok?'✅ Tepat sekali!':'💡 Belum tepat'}</h2><p>${why}</p><p>${ok?'Bonus 25 poin ditambahkan.':'Tidak apa-apa, pelajari penjelasannya dan coba lagi pada ikan berikutnya.'}</p><button onclick="finishChallenge()">KEMBALI MEMANCING</button>`;updateUI()}
+function finishChallenge(){challengeOpen=false;closeModal();if(levelCaught>=targetForLevel()&&level<5){level++;levelCaught=0;message('🏆 Level baru terbuka: '+levelNames[level-1]+'!')}else if(level===5&&levelCaught>=targetForLevel()){message('Luar biasa! Semua level diselesaikan. Terus asah pengetahuanmu!')}else message('Tantangan selesai. Ayo tangkap ikan berikutnya!');updateUI()}
+function targetForLevel(){return level===5?4:2}
+function updateUI(){$('score').textContent=score;$('fishCount').textContent=caught;$('level').textContent=level+' / 5';$('timer').textContent=Math.floor(remaining/60)+':'+String(Math.floor(remaining%60)).padStart(2,'0');$('progress').style.width=Math.min(100,levelCaught/targetForLevel()*100)+'%';$('targetText').textContent=levelNames[level-1]+': '+levelCaught+'/'+targetForLevel()+' ikan';$('progressInfo').textContent='Tantangan dijawab: '+answered+' · Benar: '+correct;$('accuracy').textContent='Jawaban benar: '+(answered?Math.round(correct/answered*100):0)+'%';$('tension').style.width=(hook&&hook.state==='bite'?hook.tension:0)+'%';$('tension').style.background=hook&&hook.tension>75?'#e75d50':'linear-gradient(90deg,#21b5a5,#ffd166)';$('tensionText').textContent=hook&&hook.state==='bite'?'Tegangan '+Math.round(hook.tension)+'% — '+(hook.tension>75?'LEPASKAN TARIKAN!':'atur tarikan'):'Belum ada ikan yang menggigit.'}
+function finishGame(){running=false;cancelAnimationFrame(raf);showModal(`<h2>🏁 Waktu memancing selesai!</h2><p><b>${player}</b>, inilah hasil petualanganmu.</p><div class="statgrid"><div class="stat"><small>SKOR</small><strong>${score}</strong></div><div class="stat"><small>IKAN</small><strong>${caught}</strong></div><div class="stat"><small>BENAR</small><strong>${correct}/${answered}</strong></div><div class="stat"><small>LEVEL</small><strong>${level}/5</strong></div></div><p>${answered?'Akurasi jawaban: '+Math.round(correct/answered*100)+'%.':'Kamu belum menjawab tantangan.'} Terus pelajari teknik dasar bola basket!</p><button onclick="goHome()">MENU UTAMA</button> <button class="secondary" onclick="startGame();closeModal()">MAIN LAGI</button>`)}
+function draw(){
+ const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+ let sky=ctx.createLinearGradient(0,0,0,210);sky.addColorStop(0,'#83d9e7');sky.addColorStop(1,'#d2f4e9');ctx.fillStyle=sky;ctx.fillRect(0,0,w,210);
+ ctx.fillStyle='#69bd78';ctx.beginPath();ctx.moveTo(0,185);ctx.quadraticCurveTo(150,100,310,190);ctx.quadraticCurveTo(500,95,670,185);ctx.quadraticCurveTo(820,120,960,175);ctx.lineTo(960,250);ctx.lineTo(0,250);ctx.fill();
+ ctx.fillStyle=weather==='Badai'?'#648f9c':weather==='Hujan'?'#8bb8c2':'#51b9c6';ctx.fillRect(0,205,w,335);
+ ctx.strokeStyle='#b4f0e8';ctx.lineWidth=3;for(let i=0;i<18;i++){let x=(i*73+(elapsed*35)%73)%w,y=250+(i*47)%270;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+30,y);ctx.stroke()}
+ fishList.forEach(f=>{ctx.fillStyle=f.color;ctx.beginPath();ctx.ellipse(f.x,f.y,f.size*1.35,f.size*.75,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(f.x-f.size,f.y);ctx.lineTo(f.x-f.size*1.8,f.y-f.size*.8);ctx.lineTo(f.x-f.size*1.8,f.y+f.size*.8);ctx.fill();ctx.fillStyle='#173746';ctx.beginPath();ctx.arc(f.x+f.size*.65,f.y-3,2.5,0,Math.PI*2);ctx.fill()});
+ // boat
+ ctx.fillStyle='#8c542d';ctx.beginPath();ctx.moveTo(boatX-70,170);ctx.lineTo(boatX+70,170);ctx.lineTo(boatX+48,205);ctx.lineTo(boatX-48,205);ctx.fill();
+ ctx.fillStyle='#f5c36b';ctx.fillRect(boatX-28,140,56,30);ctx.fillStyle='#173746';ctx.beginPath();ctx.arc(boatX,126,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffd166';ctx.fillRect(boatX-14,138,28,24);
+ ctx.strokeStyle='#f8f3dc';ctx.lineWidth=3;if(hook){ctx.beginPath();ctx.moveTo(boatX+32,168);ctx.lineTo(hook.x,hook.y);ctx.stroke();ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(hook.x,hook.y,8,0,Math.PI, false);ctx.stroke()}else{ctx.beginPath();ctx.moveTo(boatX+32,168);ctx.lineTo(boatX+55,205);ctx.stroke()}
+ if(hook&&hook.state==='bite'){ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';ctx.fillText('🐟!',hook.x+12,hook.y-18)}
+ ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';ctx.fillText('🌦️ '+weather,20,35);
+ if(weather==='Hujan'||weather==='Badai'){ctx.strokeStyle='#d8f5ff99';ctx.lineWidth=2;for(let i=0;i<45;i++){let x=(i*91+elapsed*150)%w,y=(i*37+elapsed*260)%h;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-8,y+18);ctx.stroke()}}
+ ctx.fillStyle='#ffffffcc';ctx.font='14px system-ui';ctx.fillText('Arahkan perahu ke ikan • Lempar kail • Tarik dengan ritme',20,515);
+}
+function loop(now){if(!running)return;let dt=Math.min(.04,(now-last)/1000||0);last=now;if(!paused&&!challengeOpen)update(dt);draw();if(running)raf=requestAnimationFrame(loop)}
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')boatDir=-1;if(e.key==='ArrowRight')boatDir=1;if(e.key==='ArrowUp')depthDir=-1;if(e.key==='ArrowDown')depthDir=1;if(e.code==='Space')castLine();if(e.key==='Escape')pauseGame();if(e.key==='Enter'&&hook&&hook.state==='bite')reel=true});
+document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')boatDir=0;if(e.key==='ArrowUp'||e.key==='ArrowDown')depthDir=0;if(e.key==='Enter')reel=false});
+draw();
+</script>
+</body></html>
